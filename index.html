@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>YES Queensbay Mall iPhone 18 Pro Series Booking</title>
+  <meta name="theme-color" content="#ff0087">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>YES Queensbay Mall<br><span>iPhone 18 Pro Series Booking</span></h1>
+    <div class="top-actions">
+      <input id="search" type="search" placeholder="Search name or phone" aria-label="Search">
+      <select id="filter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option>Pending Pickup</option>
+        <option>Waiting Stock</option>
+        <option>No Answer</option>
+        <option>Cancelled</option>
+      </select>
+      <button class="btn light" id="exportBtn">Export CSV</button>
+      <button class="btn white" id="addBtn">+ New booking</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Name</th><th>Model</th><th>Color</th><th>Storage</th>
+            <th>Phone number</th><th>Status</th><th>WhatsApp</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No bookings yet. Tap “New booking” to add the first one.</p>
+    </div>
+  </main>
+
+  <footer id="count"></footer>
+
+  <dialog id="formDialog">
+    <form id="form" method="dialog">
+      <h2 id="formTitle">New booking</h2>
+      <div class="grid">
+        <label>Date<input type="date" id="f_date" required></label>
+        <label>Name<input type="text" id="f_name" required autocomplete="off"></label>
+        <label>Model
+          <select id="f_model"><option>iPhone 18 Pro</option><option>iPhone 18 Pro Max</option></select>
+        </label>
+        <label>Color
+          <select id="f_color"><option>Burgundy</option><option>Silver</option><option>Glacier Blue</option><option>Black</option></select>
+        </label>
+        <label>Storage
+          <select id="f_storage"><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option></select>
+        </label>
+        <label>Phone number
+          <input type="tel" id="f_phone" inputmode="tel" placeholder="e.g. 012-345 6789" required>
+        </label>
+        <label class="wide">Status
+          <select id="f_status">
+            <option>Pending Pickup</option><option>Waiting Stock</option><option>No Answer</option><option>Cancelled</option>
+          </select>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="cancelForm">Cancel</button>
+        <button type="submit" class="btn primary">Save booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="waDialog">
+    <h2>Send WhatsApp</h2>
+    <p id="waTo" class="muted"></p>
+    <div class="wa-list">
+      <a class="wa-opt" id="wa1" target="_blank" rel="noopener"><b>Booking confirmation</b><small>Confirms the booking details</small></a>
+      <a class="wa-opt" id="wa2" target="_blank" rel="noopener"><b>Ready for pickup</b><small>Asks the customer for a pickup date</small></a>
+      <a class="wa-opt" id="wa3" target="_blank" rel="noopener"><b>Thank you for purchase</b><small>After the customer collects the phone</small></a>
+    </div>
+    <div class="dialog-actions"><button class="btn ghost" id="closeWa">Close</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "YES Queensbay Mall iPhone 18 Pro Series Booking",
+  "short_name": "YES Booking",
+  "description": "Booking tracker for iPhone 18 Pro series at YES Queensbay Mall",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#ff0087",
+  "theme_color": "#ff0087",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
